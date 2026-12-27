@@ -1,0 +1,23 @@
+$pj-situacoes: (
+  'andamento':  (bg: $cyan-100,   color: $cyan-800),
+  'aguardando': (bg: $yellow-100, color: $yellow-800),
+  'baixado':    (bg: $green-100,  color: $green-700),
+);
+
+:root {
+  // Marca, superfícies e textos
+  --pj-navy: #061A3F;
+  --pj-accent: #0BC0EF;
+  --pj-surface: #{$white};
+  --pj-primary-subtle: #{$cyan-100};
+  --pj-favorito-color: #{$orange-600};
+  --pj-muted: #8A93AB;
+  --pj-input-border: #{$input-border-color};
+  --pj-danger-text: #{$red-700};
+
+  // Situações processuais
+  @each $situacao, $cores in $pj-situacoes {
+    --pj-situacao-#{$situacao}-bg: #{map-get($cores, bg)};
+    --pj-situacao-#{$situacao}-color: #{map-get($cores, color)};
+  }
+}
