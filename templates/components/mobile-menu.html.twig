@@ -1,0 +1,26 @@
+{% set rota_atual = app.request.attributes.get('_route') %}
+
+<div class="offcanvas offcanvas-start mobile-menu" tabindex="-1" id="mobileMenu" aria-label="Menu principal">
+    <div class="offcanvas-header mobile-menu__header">
+        <img src="{{ asset('images/brand/logo-on-light.svg') }}" width="196" height="48" alt="Portal Jurídico">
+
+        <button type="button" class="mobile-menu__close" data-bs-dismiss="offcanvas" aria-label="Fechar menu">
+            <i class="bi bi-x-lg fs-5" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="offcanvas-body mobile-menu__body">
+        <nav aria-label="Menu mobile">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link mobile-menu__link {{ rota_atual == 'app_consulta_processual' ? 'mobile-menu__link--active' }}"
+                       href="{{ path('app_consulta_processual') }}"
+                       {% if rota_atual == 'app_consulta_processual' %}aria-current="page"{% endif %}>
+                        <i class="bi bi-folder2 fs-5" aria-hidden="true"></i>
+                        Processos
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>

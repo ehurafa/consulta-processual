@@ -22,6 +22,9 @@
         {% endif %}
     </head>
     <body>
+        {% include 'components/navbar.html.twig' %}
+        {% include 'components/mobile-menu.html.twig' %}
+
         {% block body %}{% endblock %}
     </body>
 </html>
