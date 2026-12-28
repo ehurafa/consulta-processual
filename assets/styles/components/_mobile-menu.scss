@@ -7,7 +7,7 @@
   flex-shrink: 0;
   justify-content: space-between;
   height: 132px;
-  // 20px + os 12px de respiro do próprio SVG = logo a 32px da borda
+  // compensa o respiro do próprio SVG do logotipo
   padding: 0 0.75rem 0 1.25rem;
   border-bottom: var(--bs-border-width) solid var(--bs-border-color);
 }
@@ -26,7 +26,7 @@
 }
 
 .mobile-menu__body {
-  padding: 1rem 0.75rem; // margem lateral dos itens: 12px
+  padding: 1rem 0.75rem;
 }
 
 .mobile-menu__link {

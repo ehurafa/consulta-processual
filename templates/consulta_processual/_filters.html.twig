@@ -1,0 +1,56 @@
+<section class="filters" aria-label="Filtros de consulta">
+    {# Recolher e expandir: somente no mobile #}
+    <button type="button" class="filters__toggle d-md-none"
+            data-bs-toggle="collapse" data-bs-target="#filtersBody"
+            aria-expanded="true" aria-controls="filtersBody">
+        <i class="bi bi-funnel fs-5" aria-hidden="true"></i>
+        Filtros de consulta
+        <i class="bi bi-chevron-down filters__chevron ms-auto" aria-hidden="true"></i>
+    </button>
+
+    <div class="collapse show d-md-block" id="filtersBody">
+        {# A busca e a limpeza sem recarregar a página virão com o Stimulus #}
+        <form class="filters__form">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-6 col-lg">
+                    {% include 'components/filter-field.html.twig' with {
+                        id: 'filtro-numero',
+                        name: 'numero',
+                        label: 'Número do processo',
+                        icon: 'bi-search',
+                        placeholder: 'Ex.: 0001234-56.2024.8.19.0001'
+                    } only %}
+                </div>
+
+                <div class="col-12 col-md-6 col-lg">
+                    {% include 'components/filter-field.html.twig' with {
+                        id: 'filtro-parte',
+                        name: 'parte',
+                        label: 'Parte',
+                        icon: 'bi-person',
+                        placeholder: 'Nome da parte'
+                    } only %}
+                </div>
+
+                <div class="col-12 col-md col-lg-2">
+                    {% include 'components/filter-field.html.twig' with {
+                        id: 'filtro-situacao',
+                        name: 'situacao',
+                        label: 'Situação',
+                        type: 'select',
+                        placeholder: 'Todas',
+                        options: situacoes|default([])
+                    } only %}
+                </div>
+
+                <div class="col-12 col-md-auto d-flex gap-2">
+                    <button type="submit" class="btn btn-primary filters__button flex-grow-1 flex-md-grow-0">
+                        <i class="bi bi-search fs-5" aria-hidden="true"></i>
+                        Buscar
+                    </button>
+                    <button type="reset" class="btn btn-link filters__button">Limpar filtros</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>

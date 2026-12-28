@@ -1,8 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block body %}
+{% block title %}Consulta de processos{% endblock %}
 
-<div class="content">
-    <h1>Consulta de processos</h1>
-</div>
+{% block body %}
+    <main class="container-lg consulta-processual">
+        <header class="consulta-processual__header">
+            <h1 class="consulta-processual__title mb-0 mb-md-2">Consulta de processos</h1>
+            <p class="d-none d-md-block text-body-secondary mb-0">
+                Pesquise e acompanhe processos judiciais de forma rápida e segura.
+            </p>
+        </header>
+
+        {% include 'consulta_processual/_filters.html.twig' %}
+    </main>
 {% endblock %}

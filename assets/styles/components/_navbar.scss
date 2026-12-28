@@ -3,13 +3,14 @@
   padding-block: 0;
   background-color: var(--pj-navy);
 
+  // no desktop vale o gutter padrão do .container-lg
   .container-lg {
     @include media-breakpoint-down(md) {
-      padding-inline: 1rem; // mobile: 16px
+      padding-inline: 1rem;
     }
 
     @include media-breakpoint-between(md, lg) {
-      padding-inline: 1.5rem; // tablet: 24px
+      padding-inline: 1.5rem;
     }
   }
 
