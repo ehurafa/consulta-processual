@@ -37,7 +37,7 @@
   background-color: var(--pj-surface);
   border: var(--bs-border-width) solid var(--bs-border-color);
   border-radius: var(--bs-border-radius-lg);
-  box-shadow: 0 2px 8px rgba(#061A3F, 0.08);
+  box-shadow: $pj-shadow-card;
 }
 
 .filters__toggle {
@@ -59,7 +59,7 @@
 }
 
 .filters__form {
-  padding: 0 1rem 1rem; // o topo vem do botão de recolher
+  padding: 0 1rem 1rem;
 
   @include media-breakpoint-up(md) {
     padding: 1.25rem;

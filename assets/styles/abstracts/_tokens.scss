@@ -4,8 +4,9 @@ $pj-situacoes: (
   'baixado':    (bg: $green-100,  color: $green-700),
 );
 
+$pj-shadow-card: 0 2px 8px rgba(#061A3F, 0.08);
+
 :root {
-  // Marca, superfícies e textos
   --pj-navy: #061A3F;
   --pj-accent: #0BC0EF;
   --pj-surface: #{$white};
