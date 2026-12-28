@@ -1,0 +1,26 @@
+{#
+    Card de indicador reutilizável.
+    Obrigatórios: value, label, variant ('total', 'andamento', 'aguardando' ou 'baixado'), icon.
+    Opcional: mobile_label (descrição reduzida).
+#}
+{% set mobile_label = mobile_label|default(null) %}
+
+<div class="card indicator-card indicator-card--{{ variant }}">
+    <div class="indicator-card__body">
+        <span class="indicator-card__icon">
+            <i class="bi {{ icon }}" aria-hidden="true"></i>
+        </span>
+
+        <div class="indicator-card__content">
+            <p class="indicator-card__value">{{ value }}</p>
+            <p class="indicator-card__label">
+                {% if mobile_label %}
+                    <span class="d-md-none">{{ mobile_label }}</span>
+                    <span class="d-none d-md-inline">{{ label }}</span>
+                {% else %}
+                    {{ label }}
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</div>

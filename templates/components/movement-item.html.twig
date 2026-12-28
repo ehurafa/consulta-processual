@@ -1,0 +1,10 @@
+{#
+    Item da linha do tempo.
+    Obrigatórios: title, date (objeto DateTime ou texto 'Y-m-d H:i'), description.
+    Opcional: latest (marca a movimentação mais recente).
+#}
+<li class="movement-item{{ latest|default(false) ? ' movement-item--latest' }}">
+    <h4 class="movement-item__title">{{ title }}</h4>
+    <time class="movement-item__date" datetime="{{ date|date('Y-m-d\\TH:i') }}">{{ date|date('d/m/Y H:i') }}</time>
+    <p class="movement-item__description">{{ description }}</p>
+</li>

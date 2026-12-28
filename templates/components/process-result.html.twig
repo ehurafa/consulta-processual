@@ -1,0 +1,62 @@
+{#
+    Um processo dos resultados.
+    Obrigatórios: numero, partes, classe, situacao, variant, movimento, data.
+    Opcional: layout ('table', o padrão, ou 'card').
+    "data" aceita um objeto DateTime ou texto no formato 'Y-m-d H:i'.
+#}
+{% if layout|default('table') == 'card' %}
+    <article class="process-result process-result--card">
+        <h3 class="process-result__title">
+            <button type="button" class="process-result__number" data-bs-toggle="offcanvas" data-bs-target="#processDetails" aria-controls="processDetails">{{ numero }}</button>
+        </h3>
+
+        <p class="process-result__meta">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <span><span class="visually-hidden">Partes: </span>{{ partes }}</span>
+        </p>
+
+        <p class="process-result__meta">
+            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+            <span><span class="visually-hidden">Classe: </span>{{ classe }}</span>
+        </p>
+
+        <div>
+            {% include 'components/status-badge.html.twig' with { label: situacao, variant: variant } only %}
+        </div>
+
+        <div class="process-result__meta">
+            <i class="bi bi-calendar3" aria-hidden="true"></i>
+            <div>
+                <span class="process-result__movement">{{ movimento }}</span>
+                <time class="process-result__date" datetime="{{ data|date('Y-m-d\\TH:i') }}">{{ data|date('d/m/Y H:i') }}</time>
+            </div>
+        </div>
+
+        <button type="button" class="btn process-result__details w-100" data-bs-toggle="offcanvas" data-bs-target="#processDetails" aria-controls="processDetails" aria-label="Ver detalhes do processo {{ numero }}">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+            Ver detalhes
+        </button>
+    </article>
+{% else %}
+    <tr class="process-result">
+        <td>
+            {# Os dados do processo selecionado virão na integração com o banco #}
+            <button type="button" class="process-result__number" data-bs-toggle="offcanvas" data-bs-target="#processDetails" aria-controls="processDetails">{{ numero }}</button>
+        </td>
+        <td>{{ partes }}</td>
+        <td class="d-none d-lg-table-cell">{{ classe }}</td>
+        <td>
+            {% include 'components/status-badge.html.twig' with { label: situacao, variant: variant } only %}
+        </td>
+        <td class="d-none d-lg-table-cell">
+            <span class="process-result__movement">{{ movimento }}</span>
+            <time class="process-result__date" datetime="{{ data|date('Y-m-d\\TH:i') }}">{{ data|date('d/m/Y H:i') }}</time>
+        </td>
+        <td class="text-end">
+            <button type="button" class="btn process-result__details" data-bs-toggle="offcanvas" data-bs-target="#processDetails" aria-controls="processDetails" aria-label="Detalhes do processo {{ numero }}">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+                <span class="d-none d-lg-inline">Detalhes</span>
+            </button>
+        </td>
+    </tr>
+{% endif %}

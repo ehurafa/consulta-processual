@@ -1,0 +1,97 @@
+.indicators {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+
+  @include media-breakpoint-up(md) {
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.indicator-card {
+  --bs-card-border-color: var(--bs-border-color);
+  --bs-card-border-radius: var(--bs-border-radius-lg);
+  --bs-card-bg: var(--pj-surface);
+
+  justify-content: center;
+  min-height: 104px;
+  box-shadow: $pj-shadow-card;
+
+  @include media-breakpoint-up(md) {
+    min-height: 96px;
+  }
+}
+
+.indicator-card__body {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+
+  @include media-breakpoint-up(md) {
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+}
+
+.indicator-card__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.25rem;
+}
+
+.indicator-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.indicator-card__value {
+  margin: 0;
+  font-family: $headings-font-family;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+.indicator-card__label {
+  margin: 0;
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+@media (max-width: 374.98px) {
+  .indicator-card__body {
+    gap: 0.375rem;
+    padding: 0.375rem;
+  }
+
+  .indicator-card__icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.indicator-card--total .indicator-card__icon {
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-primary);
+}
+
+@each $situacao in map-keys($pj-situacoes) {
+  .indicator-card--#{$situacao} .indicator-card__icon {
+    background-color: var(--pj-situacao-#{$situacao}-bg);
+    color: var(--pj-situacao-#{$situacao}-color);
+  }
+}

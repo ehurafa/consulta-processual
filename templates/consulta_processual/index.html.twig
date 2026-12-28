@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Consulta de processos{% endblock %}
+
+{% block body %}
+    <main class="container-lg consulta-processual">
+        <header class="consulta-processual__header">
+            <h1 class="consulta-processual__title mb-0 mb-md-2">Consulta de processos</h1>
+            <p class="d-none d-md-block text-body-secondary mb-0">
+                Pesquise e acompanhe processos judiciais de forma rápida e segura.
+            </p>
+        </header>
+
+        {% include 'consulta_processual/_filters.html.twig' %}
+
+        {% include 'consulta_processual/_indicators.html.twig' %}
+
+        {% include 'consulta_processual/_results.html.twig' %}
+    </main>
+
+    {% include 'consulta_processual/_details-panel.html.twig' %}
+{% endblock %}

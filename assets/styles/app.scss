@@ -1,0 +1,12 @@
+@import 'abstracts/bootstrap-variables';
+@import '../../vendor/twbs/bootstrap/scss/bootstrap';
+@import 'abstracts/tokens';
+@import 'components/navbar';
+@import 'components/mobile-menu';
+@import 'components/filter-field';
+@import 'components/indicator-card';
+@import 'components/status-badge';
+@import 'components/process-result';
+@import 'components/details-panel';
+@import 'components/movement-item';
+@import 'pages/consulta-processual';

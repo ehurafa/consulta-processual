@@ -1,10 +1,5 @@
 import './stimulus_bootstrap.js';
-/*
- * Welcome to your app's main JavaScript file!
- *
- * This file will be included onto the page via the importmap() Twig function,
- * which should already be in your base.html.twig.
- */
-import './styles/app.css';
-
-console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
+import 'bootstrap';
+import 'bootstrap-icons/font/bootstrap-icons.min.css';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/outfit/index.css';

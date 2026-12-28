@@ -1,0 +1,51 @@
+{# Processo fictício para validar o layout. Depois virá do banco, conforme a seleção. #}
+{% set processo = processo ?? {
+    numero: '0001234-56.2024.8.19.0001',
+    classe: 'Ação Civil Pública',
+    partes: 'João da Silva × Município de Vila Nova',
+    situacao: 'Em andamento',
+    variant: 'andamento',
+    distribuicao: '2024-01-10',
+    movimentacoes: [
+        { title: 'Despacho', date: '2026-11-17 14:32', description: 'Proferido despacho.' },
+        { title: 'Conclusão ao juiz', date: '2026-11-14 09:15', description: 'Conclusos para decisão.' },
+        { title: 'Juntada de petição', date: '2026-11-10 16:48', description: 'Petição da parte autora.' },
+    ],
+} %}
+
+<h3 class="details-panel__number">{{ processo.numero }}</h3>
+
+<dl class="details-panel__list">
+    <dt><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Classe</dt>
+    <dd>{{ processo.classe }}</dd>
+
+    <dt><i class="bi bi-people" aria-hidden="true"></i> Partes</dt>
+    <dd>{{ processo.partes }}</dd>
+
+    <dt><i class="bi bi-clock" aria-hidden="true"></i> Situação</dt>
+    <dd>
+        {% include 'components/status-badge.html.twig' with {
+            label: processo.situacao,
+            variant: processo.variant
+        } only %}
+    </dd>
+
+    <dt><i class="bi bi-calendar3" aria-hidden="true"></i> Distribuição</dt>
+    <dd>{{ processo.distribuicao|date('d/m/Y') }}</dd>
+</dl>
+
+<hr class="details-panel__divider">
+
+<h3 class="details-panel__subtitle">Movimentações</h3>
+
+{# A lista já deve chegar da mais recente para a mais antiga #}
+<ol class="details-panel__timeline">
+    {% for movimentacao in processo.movimentacoes %}
+        {% include 'components/movement-item.html.twig' with {
+            title: movimentacao.title,
+            date: movimentacao.date,
+            description: movimentacao.description,
+            latest: loop.first
+        } only %}
+    {% endfor %}
+</ol>

@@ -1,0 +1,90 @@
+// Mobile primeiro; depois tablet (md) e desktop (lg)
+.consulta-processual {
+  padding-top: 1.5rem;
+  padding-inline: 1rem;
+
+  @include media-breakpoint-up(md) {
+    padding-top: 2rem;
+    padding-inline: 1.5rem;
+  }
+
+  @include media-breakpoint-up(lg) {
+    padding-top: 2.5rem;
+    padding-inline: calc(var(--bs-gutter-x) * 0.5);
+  }
+}
+
+.consulta-processual__header {
+  margin-bottom: 1.25rem;
+
+  @include media-breakpoint-up(md) {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.consulta-processual__title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+
+  @include media-breakpoint-up(md) {
+    font-size: 2rem;
+    line-height: 2.5rem;
+  }
+}
+
+// Painel de filtros
+.filters {
+  background-color: var(--pj-surface);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: $pj-shadow-card;
+}
+
+.filters__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem;
+  border: 0;
+  border-radius: var(--bs-border-radius-lg);
+  background: transparent;
+  color: var(--bs-body-color);
+  font-size: $font-size-sm;
+  font-weight: 600;
+
+  &[aria-expanded='true'] .filters__chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.filters__form {
+  padding: 0 1rem 1rem;
+
+  @include media-breakpoint-up(md) {
+    padding: 1.25rem;
+  }
+
+  @include media-breakpoint-up(lg) {
+    padding: 1.5rem;
+  }
+}
+
+.filters__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 44px;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.filters__toggle:focus-visible,
+.filters__button:focus-visible {
+  outline: 2px solid var(--pj-accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}

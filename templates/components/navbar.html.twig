@@ -1,0 +1,42 @@
+{% set rota_atual = app.request.attributes.get('_route') %}
+
+<header>
+    <nav class="navbar navbar-expand-lg navbar-pj" data-bs-theme="dark" aria-label="Navegação principal">
+        <div class="container-lg flex-nowrap justify-content-start gap-2">
+
+            <button type="button" class="navbar-pj__menu d-lg-none" aria-label="Abrir menu"
+                    data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu">
+                <i class="bi bi-list fs-5" aria-hidden="true"></i>
+            </button>
+
+            <a class="navbar-brand m-0 p-0" href="{{ path('app_consulta_processual') }}">
+                <img class="d-block img-fluid" src="{{ asset('images/brand/logo-on-dark.svg') }}"
+                     width="172" height="32" alt="Portal Jurídico">
+            </a>
+
+            <ul class="navbar-nav d-none d-lg-flex ms-lg-5">
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-2 {{ rota_atual == 'app_consulta_processual' ? 'active' }}"
+                       href="{{ path('app_consulta_processual') }}"
+                       {% if rota_atual == 'app_consulta_processual' %}aria-current="page"{% endif %}>
+                        <i class="bi bi-folder2 fs-5" aria-hidden="true"></i>
+                        Processos
+                    </a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2 gap-lg-4 ms-auto">
+                {# Sino e avatar são apenas decorativos #}
+                <span class="navbar-pj__sino" aria-hidden="true">
+                    <i class="bi bi-bell fs-5"></i>
+                </span>
+
+                <div class="d-flex align-items-center gap-2">
+                    <span class="navbar-pj__avatar" aria-hidden="true">AR</span>
+                    <span class="d-none d-lg-inline small fw-semibold text-white">André Recker</span>
+                    <i class="bi bi-chevron-down small d-none d-lg-inline text-white" aria-hidden="true"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

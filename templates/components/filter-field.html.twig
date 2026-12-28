@@ -1,0 +1,34 @@
+{#
+    Campo de filtro reutilizável.
+    Obrigatórios: id, name, label.
+    Opcionais: type ('text' ou 'select'), placeholder, icon, value, options ({valor: rótulo}).
+#}
+{% set type = type|default('text') %}
+{% set icon = icon|default(null) %}
+{% set value = value|default('') %}
+{% set placeholder = placeholder|default('') %}
+{% set options = options|default([]) %}
+
+<div class="filter-field">
+    <label class="filter-field__label" for="{{ id }}">{{ label }}</label>
+
+    <div class="filter-field__wrapper">
+        {% if icon %}
+            <i class="bi {{ icon }} filter-field__icon" aria-hidden="true"></i>
+        {% endif %}
+
+        {% if type == 'select' %}
+            <select class="form-select filter-field__control{{ icon ? ' filter-field__control--icon' }}"
+                    id="{{ id }}" name="{{ name }}">
+                <option value="">{{ placeholder }}</option>
+                {% for valor, rotulo in options %}
+                    <option value="{{ valor }}" {{ valor ~ '' == value ~ '' ? 'selected' }}>{{ rotulo }}</option>
+                {% endfor %}
+            </select>
+        {% else %}
+            <input class="form-control filter-field__control{{ icon ? ' filter-field__control--icon' }}"
+                   type="{{ type }}" id="{{ id }}" name="{{ name }}"
+                   value="{{ value }}" placeholder="{{ placeholder }}">
+        {% endif %}
+    </div>
+</div>
