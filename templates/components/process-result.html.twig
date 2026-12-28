@@ -7,7 +7,7 @@
 {% if layout|default('table') == 'card' %}
     <article class="process-result process-result--card">
         <h3 class="process-result__title">
-            <button type="button" class="process-result__number">{{ numero }}</button>
+            <button type="button" class="process-result__number" data-bs-toggle="offcanvas" data-bs-target="#processDetails" aria-controls="processDetails">{{ numero }}</button>
         </h3>
 
         <p class="process-result__meta">
@@ -32,7 +32,7 @@
             </div>
         </div>
 
-        <button type="button" class="btn process-result__details w-100" aria-label="Ver detalhes do processo {{ numero }}">
+        <button type="button" class="btn process-result__details w-100" data-bs-toggle="offcanvas" data-bs-target="#processDetails" aria-controls="processDetails" aria-label="Ver detalhes do processo {{ numero }}">
             <i class="bi bi-eye" aria-hidden="true"></i>
             Ver detalhes
         </button>
@@ -40,8 +40,8 @@
 {% else %}
     <tr class="process-result">
         <td>
-            {# A abertura dos detalhes será ligada com o painel #}
-            <button type="button" class="process-result__number">{{ numero }}</button>
+            {# Os dados do processo selecionado virão na integração com o banco #}
+            <button type="button" class="process-result__number" data-bs-toggle="offcanvas" data-bs-target="#processDetails" aria-controls="processDetails">{{ numero }}</button>
         </td>
         <td>{{ partes }}</td>
         <td class="d-none d-lg-table-cell">{{ classe }}</td>
@@ -53,7 +53,7 @@
             <time class="process-result__date" datetime="{{ data|date('Y-m-d\\TH:i') }}">{{ data|date('d/m/Y H:i') }}</time>
         </td>
         <td class="text-end">
-            <button type="button" class="btn process-result__details" aria-label="Detalhes do processo {{ numero }}">
+            <button type="button" class="btn process-result__details" data-bs-toggle="offcanvas" data-bs-target="#processDetails" aria-controls="processDetails" aria-label="Detalhes do processo {{ numero }}">
                 <i class="bi bi-eye" aria-hidden="true"></i>
                 <span class="d-none d-lg-inline">Detalhes</span>
             </button>
