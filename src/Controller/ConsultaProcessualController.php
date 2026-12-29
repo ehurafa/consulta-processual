@@ -12,6 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ConsultaProcessualController extends AbstractController
 {
     #[Route('/', name: 'app_consulta_processual', methods: ['GET'])]
+    #[Route('/consulta/resultados', name: 'app_consulta_resultados', methods: ['GET'])]
     public function index(
         Request $request,
         ConsultaProcessualService $service,
@@ -42,6 +43,10 @@ final class ConsultaProcessualController extends AbstractController
             'situacao' => $situacaoId,
             'ordem' => $ordem,
         ];
+
+        if ($request->attributes->get('_route') === 'app_consulta_resultados') {
+            return $this->render('consulta_processual/_consulta-results.html.twig', $dados);
+        }
 
         return $this->render('consulta_processual/index.html.twig', $dados);
     }

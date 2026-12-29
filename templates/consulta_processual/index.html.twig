@@ -3,7 +3,9 @@
 {% block title %}Consulta de processos{% endblock %}
 
 {% block body %}
-    <main class="container-lg consulta-processual">
+    <main class="container-lg consulta-processual"
+          data-controller="consulta-processual"
+          data-consulta-processual-url-value="{{ path('app_consulta_resultados') }}">
         <header class="consulta-processual__header">
             <h1 class="consulta-processual__title mb-0 mb-md-2">Consulta de processos</h1>
             <p class="d-none d-md-block text-body-secondary mb-0">
@@ -13,9 +15,17 @@
 
         {% include 'consulta_processual/_filters.html.twig' %}
 
-        {% include 'consulta_processual/_indicators.html.twig' %}
+        <p class="text-body-secondary mt-3 mb-0" role="status" data-consulta-processual-target="status"></p>
 
-        {% include 'consulta_processual/_results.html.twig' %}
+        <button type="button" class="btn btn-outline-primary mt-3" hidden
+                data-consulta-processual-target="retry"
+                data-action="click->consulta-processual#retry">
+            Tentar novamente
+        </button>
+
+        <div id="consulta-results" data-consulta-processual-target="results">
+            {% include 'consulta_processual/_consulta-results.html.twig' %}
+        </div>
     </main>
 
     {% include 'consulta_processual/_details-panel.html.twig' %}

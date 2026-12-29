@@ -7,9 +7,9 @@
 
         <div class="results__sort">
             <label class="results__sort-label d-none d-md-block" for="results-sort">Ordenar por</label>
-            {# A ordem é enviada com os filtros; a consulta automática virá com o Stimulus #}
+            {# A ordem é enviada com os filtros; ao mudar, o Stimulus consulta novamente #}
             <div class="results__sort-control">
-                <select class="form-select results__select" id="results-sort" name="ordem" form="consulta-filtros" aria-label="Ordenar por">
+                <select class="form-select results__select" id="results-sort" name="ordem" form="consulta-filtros" data-action="change->consulta-processual#search" aria-label="Ordenar por">
                     <option value="ultima_movimentacao" {{ filtros.ordem == 'ultima_movimentacao' ? 'selected' }}>Última movimentação</option>
                     <option value="numero" {{ filtros.ordem == 'numero' ? 'selected' }}>Número do processo</option>
                 </select>
@@ -18,41 +18,45 @@
         </div>
     </header>
 
-    <ul class="results__cards d-md-none">
-        {% for processo in processos %}
-            <li>
-                {% include 'components/process-result.html.twig' with processo|merge({ layout: 'card' }) only %}
-            </li>
-        {% endfor %}
-    </ul>
+    {% if total > 0 %}
+        <ul class="results__cards d-md-none">
+            {% for processo in processos %}
+                <li>
+                    {% include 'components/process-result.html.twig' with processo|merge({ layout: 'card' }) only %}
+                </li>
+            {% endfor %}
+        </ul>
 
-    <div class="table-responsive d-none d-md-block">
-        <table class="table table-hover align-middle results__table">
-            <caption class="visually-hidden">Processos encontrados</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Processo</th>
-                    <th scope="col">Partes</th>
-                    <th scope="col" class="d-none d-lg-table-cell">Classe</th>
-                    <th scope="col">Situação</th>
-                    <th scope="col" class="d-none d-lg-table-cell">Última movimentação</th>
-                    <th scope="col" class="text-end">Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for processo in processos %}
-                    {% include 'components/process-result.html.twig' with {
-                        id: processo.id,
-                        numero: processo.numero,
-                        partes: processo.partes,
-                        classe: processo.classe,
-                        situacao: processo.situacao,
-                        variant: processo.variant,
-                        movimento: processo.movimento,
-                        data: processo.data
-                    } only %}
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+        <div class="table-responsive d-none d-md-block">
+            <table class="table table-hover align-middle results__table">
+                <caption class="visually-hidden">Processos encontrados</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Processo</th>
+                        <th scope="col">Partes</th>
+                        <th scope="col" class="d-none d-lg-table-cell">Classe</th>
+                        <th scope="col">Situação</th>
+                        <th scope="col" class="d-none d-lg-table-cell">Última movimentação</th>
+                        <th scope="col" class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for processo in processos %}
+                        {% include 'components/process-result.html.twig' with {
+                            id: processo.id,
+                            numero: processo.numero,
+                            partes: processo.partes,
+                            classe: processo.classe,
+                            situacao: processo.situacao,
+                            variant: processo.variant,
+                            movimento: processo.movimento,
+                            data: processo.data
+                        } only %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-center text-body-secondary p-4">Nenhum processo encontrado.</p>
+    {% endif %}
 </section>

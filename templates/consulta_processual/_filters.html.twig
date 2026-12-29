@@ -9,7 +9,11 @@
     </button>
 
     <div class="collapse show d-md-block" id="filtersBody">
-        <form class="filters__form" method="get" id="consulta-filtros" action="{{ path('app_consulta_processual') }}">
+        {# Busca e limpeza sem recarregar a página, pelo Stimulus #}
+        <form class="filters__form" method="get" id="consulta-filtros" action="{{ path('app_consulta_processual') }}"
+              data-consulta-processual-target="form"
+              data-action="submit->consulta-processual#search"
+              data-turbo="false">
             <div class="row g-3 align-items-end">
                 <div class="col-12 col-md-6 col-lg">
                     {% include 'components/filter-field.html.twig' with {
@@ -50,7 +54,9 @@
                         <i class="bi bi-search fs-5" aria-hidden="true"></i>
                         Buscar
                     </button>
-                    <a class="btn btn-link filters__button" href="{{ path('app_consulta_processual') }}">Limpar filtros</a>
+                    <a class="btn btn-link filters__button" href="{{ path('app_consulta_processual') }}"
+                       data-action="click->consulta-processual#clear"
+                       data-turbo="false">Limpar filtros</a>
                 </div>
             </div>
         </form>
