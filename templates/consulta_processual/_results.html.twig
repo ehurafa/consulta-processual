@@ -7,7 +7,6 @@
 
         <div class="results__sort">
             <label class="results__sort-label d-none d-md-block" for="results-sort">Ordenar por</label>
-            {# A ordem é enviada com os filtros; ao mudar, o Stimulus consulta novamente #}
             <div class="results__sort-control">
                 <select class="form-select results__select" id="results-sort" name="ordem" form="consulta-filtros" data-action="change->consulta-processual#search" aria-label="Ordenar por">
                     <option value="ultima_movimentacao" {{ filtros.ordem == 'ultima_movimentacao' ? 'selected' }}>Última movimentação</option>

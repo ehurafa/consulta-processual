@@ -9,7 +9,6 @@
     </button>
 
     <div class="collapse show d-md-block" id="filtersBody">
-        {# Busca e limpeza sem recarregar a página, pelo Stimulus #}
         <form class="filters__form" method="get" id="consulta-filtros" action="{{ path('app_consulta_processual') }}"
               data-consulta-processual-target="form"
               data-action="submit->consulta-processual#search"

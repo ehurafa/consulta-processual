@@ -42,7 +42,6 @@
 {% else %}
     <tr class="process-result">
         <td>
-            {# Os dados do processo selecionado virão na integração com o banco #}
             <button type="button" class="process-result__number" data-bs-toggle="offcanvas" data-bs-target="#processDetails" aria-controls="processDetails" data-details-url="{{ path('app_processo_detalhes', { id: id }) }}">{{ numero }}</button>
         </td>
         <td>{{ partes }}</td>
