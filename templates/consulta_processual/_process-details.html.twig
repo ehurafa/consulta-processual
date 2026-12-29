@@ -1,18 +1,3 @@
-{# Processo fictício para validar o layout. Depois virá do banco, conforme a seleção. #}
-{% set processo = processo ?? {
-    numero: '0001234-56.2024.8.19.0001',
-    classe: 'Ação Civil Pública',
-    partes: 'João da Silva × Município de Vila Nova',
-    situacao: 'Em andamento',
-    variant: 'andamento',
-    distribuicao: '2024-01-10',
-    movimentacoes: [
-        { title: 'Despacho', date: '2026-11-17 14:32', description: 'Proferido despacho.' },
-        { title: 'Conclusão ao juiz', date: '2026-11-14 09:15', description: 'Conclusos para decisão.' },
-        { title: 'Juntada de petição', date: '2026-11-10 16:48', description: 'Petição da parte autora.' },
-    ],
-} %}
-
 <h3 class="details-panel__number">{{ processo.numero }}</h3>
 
 <dl class="details-panel__list">

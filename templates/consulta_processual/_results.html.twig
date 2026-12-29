@@ -42,6 +42,7 @@
             <tbody>
                 {% for processo in processos %}
                     {% include 'components/process-result.html.twig' with {
+                        id: processo.id,
                         numero: processo.numero,
                         partes: processo.partes,
                         classe: processo.classe,

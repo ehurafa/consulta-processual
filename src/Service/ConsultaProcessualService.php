@@ -86,6 +86,44 @@ final class ConsultaProcessualService
         ];
     }
 
+    public function detalhar(int $id): ?array
+    {
+        $processo = $this->processoRepository->find($id);
+
+        if ($processo === null) {
+            return null;
+        }
+
+        $partes = $this->processoParteRepository->buscarPorProcessos([$id]);
+        $movimentacoes = $this->movimentacaoRepository->buscarPorProcessos([$id]);
+
+        $nomesPartes = [];
+
+        foreach ($partes as $vinculo) {
+            $nomesPartes[] = $vinculo->getParte()->getNome();
+        }
+
+        $timeline = [];
+
+        foreach ($movimentacoes as $movimentacao) {
+            $timeline[] = [
+                'title' => $movimentacao->getTipoMovimento()->getDescricao(),
+                'date' => $movimentacao->getDataMovimentacao(),
+                'description' => $movimentacao->getDescricao(),
+            ];
+        }
+
+        return [
+            'numero' => $processo->getNumeroProcesso(),
+            'classe' => $processo->getClasse()->getDescricao(),
+            'partes' => implode(' × ', $nomesPartes),
+            'situacao' => $processo->getSituacao()->getDescricao(),
+            'variant' => $this->varianteSituacao($processo->getSituacao()->getDescricao()),
+            'distribuicao' => $processo->getDataDistribuicao(),
+            'movimentacoes' => $timeline,
+        ];
+    }
+
     private function varianteSituacao(string $situacao): string
     {
         return match ($situacao) {

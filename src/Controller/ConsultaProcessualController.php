@@ -45,4 +45,23 @@ final class ConsultaProcessualController extends AbstractController
 
         return $this->render('consulta_processual/index.html.twig', $dados);
     }
+
+    #[Route(
+        '/processos/{id}/detalhes',
+        name: 'app_processo_detalhes',
+        requirements: ['id' => '\d+'],
+        methods: ['GET']
+    )]
+    public function detalhes(
+        int $id,
+        ConsultaProcessualService $service,
+    ): Response {
+        $processo = $service->detalhar($id);
+
+        if ($processo === null) {
+            throw $this->createNotFoundException('Processo não encontrado.');
+        }
+
+        return $this->render('consulta_processual/_process-details.html.twig', ['processo' => $processo]);
+    }
 }
