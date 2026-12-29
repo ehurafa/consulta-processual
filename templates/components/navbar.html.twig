@@ -26,15 +26,32 @@
             </ul>
 
             <div class="d-flex align-items-center gap-2 gap-lg-4 ms-auto">
-                {# Sino e avatar são apenas decorativos #}
-                <span class="navbar-pj__sino" aria-hidden="true">
-                    <i class="bi bi-bell fs-5"></i>
-                </span>
+                {# Demonstrativos: não há autenticação nem notificações no escopo #}
+                <div class="dropdown">
+                    <button type="button" class="navbar-pj__sino" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Notificações">
+                        <i class="bi bi-bell fs-5" aria-hidden="true"></i>
+                    </button>
 
-                <div class="d-flex align-items-center gap-2">
-                    <span class="navbar-pj__avatar" aria-hidden="true">AR</span>
-                    <span class="d-none d-lg-inline small fw-semibold text-white">André Recker</span>
-                    <i class="bi bi-chevron-down small d-none d-lg-inline text-white" aria-hidden="true"></i>
+                    <div class="dropdown-menu dropdown-menu-end navbar-pj__dropdown" data-bs-theme="light">
+                        <p class="dropdown-item-text fw-semibold mb-0">Notificações</p>
+                        <hr class="dropdown-divider">
+                        <p class="dropdown-item-text small text-body-secondary mb-0">Nenhuma notificação disponível.</p>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button type="button" class="navbar-pj__usuario" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Menu do usuário André Recker">
+                        <span class="navbar-pj__avatar" aria-hidden="true">AR</span>
+                        <span class="d-none d-lg-inline small fw-semibold">André Recker</span>
+                        <i class="bi bi-chevron-down small d-none d-lg-inline" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="dropdown-menu dropdown-menu-end navbar-pj__dropdown" data-bs-theme="light">
+                        <p class="dropdown-item-text fw-semibold mb-0">André Recker</p>
+                        <p class="dropdown-item-text small text-body-secondary mb-0">Usuário demonstrativo</p>
+                    </div>
                 </div>
             </div>
         </div>
