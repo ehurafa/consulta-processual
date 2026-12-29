@@ -1,26 +1,3 @@
-{# Registros temporários para validar o layout. O controller deve enviar "processos" e "total". #}
-{% set processos = processos ?? [
-    {
-        numero: '0001234-56.2024.8.19.0001',
-        partes: 'João da Silva × Município de Vila Nova',
-        classe: 'Ação Civil Pública',
-        situacao: 'Em andamento',
-        variant: 'andamento',
-        movimento: 'Despacho',
-        data: '2026-11-17 14:32',
-    },
-    {
-        numero: '0009876-11.2023.8.19.0001',
-        partes: 'Maria Santos × Estado do Rio Claro',
-        classe: 'Mandado de Segurança',
-        situacao: 'Aguardando ato',
-        variant: 'aguardando',
-        movimento: 'Conclusão ao juiz',
-        data: '2026-11-16 10:21',
-    },
-] %}
-{% set total = total ?? 12 %}
-
 <section class="results" aria-labelledby="results-title">
     <header class="results__header">
         <div class="results__heading">
@@ -30,11 +7,11 @@
 
         <div class="results__sort">
             <label class="results__sort-label d-none d-md-block" for="results-sort">Ordenar por</label>
-            {# A ordenação ainda não tem comportamento #}
+            {# A ordem é enviada com os filtros; a consulta automática virá com o Stimulus #}
             <div class="results__sort-control">
-                <select class="form-select results__select" id="results-sort" name="ordem" aria-label="Ordenar por">
-                    <option value="ultima_movimentacao">Última movimentação</option>
-                    <option value="numero">Número do processo</option>
+                <select class="form-select results__select" id="results-sort" name="ordem" form="consulta-filtros" aria-label="Ordenar por">
+                    <option value="ultima_movimentacao" {{ filtros.ordem == 'ultima_movimentacao' ? 'selected' }}>Última movimentação</option>
+                    <option value="numero" {{ filtros.ordem == 'numero' ? 'selected' }}>Número do processo</option>
                 </select>
                 <i class="bi bi-arrow-down-up results__sort-icon d-md-none" aria-hidden="true"></i>
             </div>
