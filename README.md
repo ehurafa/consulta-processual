@@ -1,69 +1,44 @@
 # Consulta Processual
 
-## Sobre o projeto
+Aplicação para pesquisa e acompanhamento de processos judiciais,
+com filtros combinados, indicadores de situação e visualização
+do histórico de movimentações.
 
-Aplicação em Symfony para consulta de processos judiciais, em desenvolvimento.
+## Tecnologias
 
-**Estado atual:**
+- PHP 8.5 / Symfony 7.4 LTS
+- MySQL 8.4 e Doctrine ORM
+- Twig, Bootstrap 5 e Sass
+- Stimulus e AssetMapper
+- PHPUnit
 
-- entidades e relacionamentos do modelo de dados;
-- migration inicial do banco;
-- fixtures com dados fictícios.
+## Instalação e execução
 
-Ainda não há controllers nem telas de consulta.
+### Pré-requisitos
 
-## Tecnologias utilizadas
-
-| Tecnologia | Versão utilizada |
-|---|---|
-| PHP | 8.5.14 |
-| Composer | 2.11.4 |
-| Symfony | 7.4.27 LTS |
-| MySQL | 8.4.13 |
-| Doctrine ORM | 3.8.0 |
-| Twig | 3.32.1 |
-| Stimulus Bundle | 3.9.0 |
-| Doctrine Fixtures Bundle | 4.3.1 |
-
-## Pré-requisitos
-
-- PHP 8.5.14 (versão testada)
-- Extensões PHP: `ctype`, `iconv`, `mbstring`, `dom`, `xml`, `xmlwriter` e `pdo_mysql`
-- Composer (testado com 2.11.4)
+- PHP >= 8.4.1 (testado com 8.5.14)
+- Composer
+- MySQL
 - Git
-- Servidor MySQL instalado e em execução (testado com 8.4.13)
-- Um usuário MySQL com permissão sobre o banco `consulta_processual`
+- Extensão PHP `pdo_mysql` e demais extensões do `composer.lock`
 
-> **Sobre a versão do PHP:** há dependências instaladas que exigem PHP 8.4 ou superior (o PHPUnit 13.5 exige 8.4.1 ou superior). O `composer.json` ainda declara `>=8.2`, mas o projeto, com o `composer.lock` atual, não instala em PHP 8.2.
+### 1. Clonar o repositório
 
-## Instalação
+```bash
+git clone https://github.com/ehurafa/consulta-processual.git
+cd consulta-processual
+```
 
-1. Clone o repositório e acesse a pasta do projeto:
+### 2. Instalar as dependências
 
-   ```bash
-   git clone https://github.com/ehurafa/consulta-processual.git
-   cd consulta-processual
-   ```
+```bash
+composer check-platform-reqs --lock
+composer install
+```
 
-2. Verifique se o ambiente atende aos requisitos do `composer.lock`:
+### 3. Configurar o banco de dados
 
-   ```bash
-   composer check-platform-reqs --lock
-   ```
-
-   Esse comando não verifica a extensão `pdo_mysql`, que não está declarada no `composer.lock`. Confira com `php -m`.
-
-3. Instale as dependências:
-
-   ```bash
-   composer install
-   ```
-
-## Configuração do banco
-
-### 1. Criar o banco e o usuário
-
-Com uma conta administrativa do MySQL, crie o banco e um usuário para a aplicação (troque `SENHA` por uma senha local longa, aleatória e alfanumérica):
+Execute os comandos abaixo com um usuário administrativo do MySQL:
 
 ```sql
 CREATE DATABASE consulta_processual CHARACTER SET utf8mb4;
@@ -71,63 +46,71 @@ CREATE USER 'consulta_app'@'127.0.0.1' IDENTIFIED BY 'SENHA';
 GRANT ALL PRIVILEGES ON consulta_processual.* TO 'consulta_app'@'127.0.0.1';
 ```
 
-As permissões valem apenas para esse banco e permitem executar as migrations e carregar as fixtures. Se o MySQL estiver em um contêiner ou em outra máquina, ajuste o host do usuário (`'127.0.0.1'`).
-
-Se você já tiver um usuário com permissão para criar bancos, pode configurar o `.env.local` (passo 2) e usar:
-
-```bash
-php bin/console doctrine:database:create --if-not-exists
-```
-
-### 2. Configurar as credenciais
-
-Crie o arquivo `.env.local` na raiz do projeto, com os seus dados:
+Crie o arquivo `.env.local` na raiz do projeto:
 
 ```dotenv
-DATABASE_URL="mysql://consulta_app:SENHA@127.0.0.1:3307/consulta_processual?serverVersion=8.4.13&charset=utf8mb4"
+DATABASE_URL="mysql://consulta_app:SENHA@127.0.0.1:3306/consulta_processual?serverVersion=8.4.13&charset=utf8mb4"
 ```
 
-- **Porta:** `3307` é a usada no ambiente de desenvolvimento original, não uma exigência da aplicação. O padrão do MySQL é `3306`.
-- **`serverVersion`:** informe a versão do seu servidor. `8.4.13` é a do ambiente original.
-- **Senha:** use somente letras e números, em uma sequência longa e aleatória. O Doctrine lê a `DATABASE_URL` com o processador `resolve`, e valores codificados com `%` podem causar problemas.
+Substitua `SENHA` por uma senha local longa, aleatória e somente com
+letras e números, e ajuste a porta e a versão do MySQL conforme seu
+ambiente.
 
-Não versione o `.env.local` nem credenciais reais.
+O arquivo `.env.local` não deve ser versionado.
 
-## Execução das migrations
+### 4. Preparar o banco de dados
 
 ```bash
 php bin/console doctrine:migrations:migrate
-```
-
-## Carregamento dos dados fictícios
-
-> ⚠️ **Atenção:** o comando abaixo **apaga os dados existentes** no banco antes de carregar. Use apenas em ambiente de desenvolvimento ou teste.
-
-```bash
 php bin/console doctrine:fixtures:load
 ```
 
-Registros criados:
+> As fixtures substituem os registros existentes.
+> Execute-as somente em ambiente de desenvolvimento.
 
-| Dados | Quantidade |
-|---|---|
-| Situações | 3 |
-| Classes | 4 |
-| Assuntos | 4 |
-| Polos | 3 |
-| Tipos de movimento | 7 |
-| Partes | 6 |
-| Processos | 12 |
-| Vínculos entre processos e partes | 24 |
-| Movimentações | 36 |
+São carregados 12 processos fictícios, 3 situações,
+6 partes e 36 movimentações.
 
-## Execução local
+### 5. Compilar os estilos e iniciar a aplicação
 
 ```bash
+php bin/console sass:build
 php -S 127.0.0.1:8000 -t public
 ```
 
-Acesse <http://127.0.0.1:8000>. Como ainda não há rotas próprias, em ambiente de desenvolvimento aparece a página inicial padrão do Symfony.
+Acesse <http://127.0.0.1:8000>.
+
+## Testes
+
+```bash
+php bin/phpunit
+```
+
+Os testes unitários verificam o retorno de consultas vazias,
+o detalhamento de processos inexistentes e a organização
+dos resultados e indicadores.
+
+### Cenários de validação
+
+- Buscar por `Maria da Silva` para retornar processos associados à parte.
+- Buscar por `Inexistente` para visualizar o estado vazio.
+- Simular perda de conexão pelo DevTools e repetir a consulta.
+- Interromper temporariamente o MySQL de desenvolvimento para
+  verificar o tratamento de indisponibilidade e o retorno HTTP 503.
+
+Após simular a falha, restabeleça a conexão e utilize a ação
+**Tentar novamente**.
+
+## Arquitetura
+
+| Camada | Responsabilidade |
+| --- | --- |
+| Controller | Requisições HTTP e tratamento de exceções |
+| Service | Organização dos dados e cálculo dos indicadores |
+| Repository | Consultas e acesso ao banco de dados |
+| Entity | Representação do modelo de domínio |
+| Twig | Renderização de templates e componentes |
+| Stimulus | Interações assíncronas e atualização do DOM |
 
 ## Modelo de dados
 
@@ -198,8 +181,21 @@ Campos marcados com `NULL` são opcionais; os demais são obrigatórios. As linh
 
 ## Decisões técnicas
 
-- `ProcessoParte` é uma entidade associativa: liga processo e parte e registra o polo de cada participação.
-- Situação, classe, assunto, polo e tipo de movimento são entidades próprias.
-- Os relacionamentos `ManyToOne` são obrigatórios.
-- A estrutura do banco é versionada com Doctrine Migrations.
-- Os assets são gerenciados com AssetMapper, sem etapa de build com Node.js.
+- Separação de responsabilidades entre controller, service
+  e repositories.
+- Consultas em lote para evitar o problema N+1.
+- Componentes Twig reutilizáveis e estilos organizados
+  com Sass, Bootstrap e BEM.
+- Atualizações assíncronas com Stimulus, utilizando
+  fragmentos HTML renderizados pelo servidor.
+- AssetMapper para gerenciamento dos assets,
+  sem dependência de Node.js.
+- Migrations e fixtures para reprodução do ambiente de desenvolvimento.
+
+## Limitações
+
+A aplicação possui finalidade demonstrativa e utiliza
+exclusivamente dados fictícios. A consulta não possui paginação,
+e a funcionalidade de favoritos não integra o escopo inicial.
+
+**Tempo de desenvolvimento:** 31 horas
