@@ -4,6 +4,8 @@ Aplicação para pesquisa e acompanhamento de processos judiciais,
 com filtros combinados, indicadores de situação e visualização
 do histórico de movimentações.
 
+![Demonstração da consulta processual](docs/demo.gif)
+
 ## Tecnologias
 
 - PHP 8.5 / Symfony 7.4 LTS
