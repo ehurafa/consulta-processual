@@ -14,6 +14,7 @@
     }
   }
 
+  // permite o logotipo encolher em telas muito estreitas
   .navbar-brand {
     min-width: 0;
   }
@@ -58,20 +59,24 @@
   color: $white;
 }
 
-.navbar-pj__sino {
-  position: relative;
+.navbar-pj__sino,
+.navbar-pj__usuario {
+  padding: 0;
+  border: 0;
+  border-radius: var(--bs-border-radius);
+  background: transparent;
   color: $white;
+}
 
-  &::after {
-    content: '';
-    position: absolute;
-    top: 6px;
-    right: 7px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--pj-accent);
-  }
+.navbar-pj__usuario {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-pj__dropdown {
+  --bs-dropdown-bg: var(--pj-surface);
+  --bs-dropdown-min-width: 15rem;
 }
 
 .navbar-pj__avatar {

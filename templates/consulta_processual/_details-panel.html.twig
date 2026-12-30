@@ -1,8 +1,11 @@
-{# Estrutura única do painel; o conteúdo poderá ser atualizado com o Stimulus #}
+{# Estrutura única do painel; o conteúdo será carregado pelo Stimulus #}
 <div class="offcanvas offcanvas-end details-panel" tabindex="-1" id="processDetails"
-     aria-labelledby="processDetailsTitle">
+     aria-labelledby="processDetailsTitle"
+     data-controller="process-details"
+     data-action="show.bs.offcanvas->process-details#load shown.bs.offcanvas->process-details#focusTitle hide.bs.offcanvas->process-details#cancel">
     <div class="offcanvas-header details-panel__header">
-        <h2 class="details-panel__title" id="processDetailsTitle">Detalhes do processo</h2>
+        <h2 class="details-panel__title" id="processDetailsTitle" tabindex="-1"
+            data-process-details-target="title">Detalhes do processo</h2>
 
         <button type="button" class="details-panel__close order-first order-md-last ms-md-auto"
                 data-bs-dismiss="offcanvas" aria-label="Fechar detalhes">
@@ -12,6 +15,14 @@
     </div>
 
     <div class="offcanvas-body details-panel__body">
-        {% include 'consulta_processual/_process-details.html.twig' %}
+        <p class="text-body-secondary mb-0" role="status" data-process-details-target="status"></p>
+
+        <button type="button" class="btn btn-outline-primary mt-3" hidden
+                data-process-details-target="retry"
+                data-action="click->process-details#retry">
+            Tentar novamente
+        </button>
+
+        <div data-process-details-target="body"></div>
     </div>
 </div>
