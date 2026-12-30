@@ -42,14 +42,14 @@ Execute os comandos abaixo com um usuário administrativo do MySQL:
 
 ```sql
 CREATE DATABASE consulta_processual CHARACTER SET utf8mb4;
-CREATE USER 'consulta_app'@'127.0.0.1' IDENTIFIED BY 'SENHA';
-GRANT ALL PRIVILEGES ON consulta_processual.* TO 'consulta_app'@'127.0.0.1';
+CREATE USER 'consulta_processual_app'@'127.0.0.1' IDENTIFIED BY 'SENHA';
+GRANT ALL PRIVILEGES ON consulta_processual.* TO 'consulta_processual_app'@'127.0.0.1';
 ```
 
 Crie o arquivo `.env.local` na raiz do projeto:
 
 ```dotenv
-DATABASE_URL="mysql://consulta_app:SENHA@127.0.0.1:3306/consulta_processual?serverVersion=8.4.13&charset=utf8mb4"
+DATABASE_URL="mysql://consulta_processual_app:SENHA@127.0.0.1:3306/consulta_processual?serverVersion=8.4.13&charset=utf8mb4"
 ```
 
 Substitua `SENHA` por uma senha local longa, aleatória e somente com
