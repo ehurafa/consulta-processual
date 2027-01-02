@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Service\ConsultaProcessualService;
 use Doctrine\DBAL\Exception as DatabaseException;
+use Doctrine\DBAL\Exception\DriverException;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -51,19 +52,23 @@ final class ConsultaProcessualController extends AbstractController
         } catch (DatabaseException $exception) {
             $logger->error('Falha ao consultar processos.', ['exception' => $exception]);
 
+            $status = $this->statusErroBanco($exception);
+
             if ($request->attributes->get('_route') === 'app_consulta_processual') {
                 return $this->render(
                     'consulta_processual/unavailable.html.twig',
-                    ['filtros' => $filtros],
-                    new Response('', Response::HTTP_SERVICE_UNAVAILABLE),
+                    [
+                        'filtros' => $filtros,
+                        'titulo' => $status === Response::HTTP_SERVICE_UNAVAILABLE
+                            ? 'Serviço indisponível'
+                            : 'Falha na consulta',
+                        'mensagem' => $this->mensagemErroBanco($status),
+                    ],
+                    new Response('', $status),
                 );
             }
 
-            return new Response(
-                'Serviço temporariamente indisponível. Tente novamente em instantes.',
-                Response::HTTP_SERVICE_UNAVAILABLE,
-                ['Content-Type' => 'text/plain; charset=UTF-8'],
-            );
+            return $this->respostaErroBanco($status);
         }
 
         $dados['filtros'] = $filtros;
@@ -91,11 +96,7 @@ final class ConsultaProcessualController extends AbstractController
         } catch (DatabaseException $exception) {
             $logger->error('Falha ao consultar detalhes do processo.', ['exception' => $exception]);
 
-            return new Response(
-                'Serviço temporariamente indisponível. Tente novamente em instantes.',
-                Response::HTTP_SERVICE_UNAVAILABLE,
-                ['Content-Type' => 'text/plain; charset=UTF-8'],
-            );
+            return $this->respostaErroBanco($this->statusErroBanco($exception));
         }
 
         if ($processo === null) {
@@ -103,5 +104,32 @@ final class ConsultaProcessualController extends AbstractController
         }
 
         return $this->render('consulta_processual/_process-details.html.twig', ['processo' => $processo]);
+    }
+
+    private function statusErroBanco(DatabaseException $exception): int
+    {
+        if ($exception instanceof DriverException
+            && in_array($exception->getCode(), [2002, 2003, 2006, 2013, 4031], true)
+        ) {
+            return Response::HTTP_SERVICE_UNAVAILABLE;
+        }
+
+        return Response::HTTP_INTERNAL_SERVER_ERROR;
+    }
+
+    private function mensagemErroBanco(int $status): string
+    {
+        return $status === Response::HTTP_SERVICE_UNAVAILABLE
+            ? 'Serviço temporariamente indisponível. Tente novamente em instantes.'
+            : 'Não foi possível concluir a consulta.';
+    }
+
+    private function respostaErroBanco(int $status): Response
+    {
+        return new Response(
+            $this->mensagemErroBanco($status),
+            $status,
+            ['Content-Type' => 'text/plain; charset=UTF-8'],
+        );
     }
 }

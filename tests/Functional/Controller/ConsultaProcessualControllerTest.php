@@ -9,6 +9,7 @@ use App\Repository\SituacaoRepository;
 use App\Service\ConsultaProcessualService;
 use Doctrine\DBAL\Driver\AbstractException;
 use Doctrine\DBAL\Exception\ConnectionException;
+use Doctrine\DBAL\Exception\SyntaxErrorException;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class ConsultaProcessualControllerTest extends WebTestCase
@@ -140,6 +141,81 @@ final class ConsultaProcessualControllerTest extends WebTestCase
         self::assertSelectorTextContains('.results', 'Nenhum processo encontrado.');
     }
 
+    public function testConsultaComErroSqlRetorna500(): void
+    {
+        // Arrange
+        $client = static::createClient();
+
+        $processoRepository = $this->createMock(ProcessoRepository::class);
+        $processoRepository
+            ->expects($this->once())
+            ->method('buscar')
+            ->willThrowException($this->criarExcecaoSql());
+
+        $this->registrarService($processoRepository);
+
+        // Act
+        $client->request('GET', '/consulta/resultados');
+
+        // Assert
+        self::assertResponseStatusCodeSame(500);
+
+        $conteudo = $client->getResponse()->getContent();
+
+        $this->assertStringContainsString('Não foi possível concluir a consulta.', $conteudo);
+        $this->assertStringNotContainsString('Erro SQL interno simulado', $conteudo);
+    }
+
+    public function testDetalhamentoComErroSqlRetorna500(): void
+    {
+        // Arrange
+        $client = static::createClient();
+
+        $processoRepository = $this->createMock(ProcessoRepository::class);
+        $processoRepository
+            ->expects($this->once())
+            ->method('find')
+            ->willThrowException($this->criarExcecaoSql());
+
+        $this->registrarService($processoRepository);
+
+        // Act
+        $client->request('GET', '/processos/1/detalhes');
+
+        // Assert
+        self::assertResponseStatusCodeSame(500);
+
+        $conteudo = $client->getResponse()->getContent();
+
+        $this->assertStringContainsString('Não foi possível concluir a consulta.', $conteudo);
+        $this->assertStringNotContainsString('Erro SQL interno simulado', $conteudo);
+    }
+
+    public function testPaginaInicialComCredencialInvalidaRetorna500(): void
+    {
+        // Arrange
+        $client = static::createClient();
+
+        $processoRepository = $this->createMock(ProcessoRepository::class);
+        $processoRepository
+            ->expects($this->once())
+            ->method('buscar')
+            ->willThrowException($this->criarExcecaoDeConexao(1045));
+
+        $this->registrarService($processoRepository);
+
+        // Act
+        $client->request('GET', '/');
+
+        // Assert
+        self::assertResponseStatusCodeSame(500);
+
+        $conteudo = $client->getResponse()->getContent();
+
+        $this->assertStringContainsString('Não foi possível concluir a consulta.', $conteudo);
+        $this->assertStringNotContainsString('Falha de conexão simulada', $conteudo);
+    }
+
     private function registrarService(ProcessoRepository $processoRepository): void
     {
         $service = new ConsultaProcessualService(
@@ -152,11 +228,20 @@ final class ConsultaProcessualControllerTest extends WebTestCase
         static::getContainer()->set(ConsultaProcessualService::class, $service);
     }
 
-    private function criarExcecaoDeConexao(): ConnectionException
+    private function criarExcecaoDeConexao(int $codigo = 2002): ConnectionException
     {
-        $driverException = new class('Falha de conexão simulada', 'HY000', 2002) extends AbstractException {
+        // MySQL: 2002 é falha de conexão e 1045 é credencial recusada
+        $driverException = new class('Falha de conexão simulada', 'HY000', $codigo) extends AbstractException {
         };
 
         return new ConnectionException($driverException, null);
+    }
+
+    private function criarExcecaoSql(): SyntaxErrorException
+    {
+        $driverException = new class('Erro SQL interno simulado', '42000', 1064) extends AbstractException {
+        };
+
+        return new SyntaxErrorException($driverException, null);
     }
 }
