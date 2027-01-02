@@ -84,13 +84,58 @@ Acesse <http://127.0.0.1:8000>.
 
 ## Testes
 
+### Testes unitários e funcionais
+
 ```bash
+php bin/console sass:build
 php bin/phpunit
 ```
 
-Os testes unitários verificam o retorno de consultas vazias,
-o detalhamento de processos inexistentes e a organização
-dos resultados e indicadores.
+Os testes unitários verificam o service: consultas vazias e com
+resultados, detalhamento, indicadores e propagação de falhas de conexão.
+Os funcionais verificam as respostas HTTP, incluindo o tratamento
+de exceções:
+
+| Situação | Status |
+| --- | --- |
+| Consulta bem-sucedida | 200 |
+| Parâmetro inválido | 400 |
+| Processo inexistente | 404 |
+| Erro de SQL ou credencial recusada | 500 |
+| Banco de dados indisponível | 503 |
+
+Esses testes não precisam do banco de dados.
+
+### Testes de integração
+
+Executam as consultas dos repositories em um banco MySQL real.
+Crie o banco de testes com um usuário administrativo:
+
+```sql
+CREATE DATABASE consulta_processual_test CHARACTER SET utf8mb4;
+GRANT ALL PRIVILEGES ON consulta_processual_test.* TO 'consulta_processual_app'@'127.0.0.1';
+```
+
+Crie o arquivo `.env.test.local`, não versionado, com a mesma
+`DATABASE_URL` do `.env.local`. No ambiente de teste, o Doctrine
+acrescenta o sufixo `_test` ao nome do banco, então não o inclua na URL.
+
+Antes de prosseguir, confirme que o comando abaixo retorna
+`consulta_processual_test`:
+
+```bash
+php bin/console dbal:run-sql "SELECT DATABASE() AS banco" --env=test
+```
+
+Depois, prepare o banco e execute os testes:
+
+```bash
+php bin/console doctrine:migrations:migrate --env=test
+php bin/console doctrine:fixtures:load --env=test
+php bin/phpunit --testsuite Integration
+```
+
+> As fixtures substituem os registros do banco de testes.
 
 ### Cenários de validação
 

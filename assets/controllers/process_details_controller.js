@@ -17,7 +17,6 @@ export default class extends Controller {
         const request = new AbortController();
         this.abortController = request;
 
-        // Limpa antes de buscar para não exibir o processo anterior
         this.bodyTarget.replaceChildren();
         this.retryTarget.hidden = true;
         this.statusTarget.textContent = 'Carregando detalhes...';
@@ -44,7 +43,7 @@ export default class extends Controller {
             }
         } finally {
             // Uma consulta antiga não pode encerrar o estado da consulta atual
-            if (this.abortController === request) {
+            if (this.abortController === request && this.hasBodyTarget) {
                 this.bodyTarget.setAttribute('aria-busy', 'false');
             }
         }

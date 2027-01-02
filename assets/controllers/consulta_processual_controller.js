@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
-    static targets = ['form', 'results', 'status', 'retry'];
+    static targets = ['form', 'results', 'status', 'retry', 'count'];
     static values = { url: String };
 
     search(event) {
@@ -10,7 +10,6 @@ export default class extends Controller {
     }
 
     clear(event) {
-        // Não usa form.reset(): ele voltaria aos valores renderizados pelo servidor
         const fields = this.formTarget.elements;
 
         fields.namedItem('numero').value = '';
@@ -29,6 +28,7 @@ export default class extends Controller {
         this.params = params;
 
         this.retryTarget.hidden = true;
+        this.statusTarget.classList.remove('visually-hidden');
         this.statusTarget.textContent = 'Carregando processos...';
         this.resultsTarget.setAttribute('aria-busy', 'true');
 
@@ -38,7 +38,6 @@ export default class extends Controller {
 
             const response = await fetch(url, { signal: request.signal });
 
-            // O fetch não rejeita respostas 400 ou 500
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }
@@ -47,27 +46,30 @@ export default class extends Controller {
 
             if (!request.signal.aborted) {
                 this.replaceResults(html);
-                this.statusTarget.textContent = '';
+
+                // A contagem já está na tela: o aviso é só para o leitor de tela
+                this.statusTarget.classList.add('visually-hidden');
+                this.statusTarget.textContent = this.hasCountTarget
+                    ? `Consulta concluída. ${this.countTarget.textContent.trim()}.`
+                    : '';
             }
         } catch (error) {
             if (!request.signal.aborted) {
                 console.error(error);
 
-                // Esconde os resultados anteriores, que não são desta consulta
                 this.resultsTarget.hidden = true;
                 this.statusTarget.textContent = 'Não foi possível consultar os processos.';
                 this.retryTarget.hidden = false;
             }
         } finally {
             // Uma consulta antiga não pode encerrar o estado da consulta atual
-            if (this.abortController === request) {
+            if (this.abortController === request && this.hasResultsTarget) {
                 this.resultsTarget.setAttribute('aria-busy', 'false');
             }
         }
     }
 
     replaceResults(html) {
-        // O select de ordenação é recriado, então o foco precisa ser devolvido
         const focused = document.activeElement;
         const focusedId = this.resultsTarget.contains(focused) ? focused.id : '';
 
@@ -80,7 +82,6 @@ export default class extends Controller {
     }
 
     retry() {
-        // O botão será ocultado, então o foco vai para o botão Buscar
         this.formTarget.querySelector('[type="submit"]')?.focus();
         this.fetchResults(this.params);
     }
